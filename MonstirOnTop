@@ -1,0 +1,134 @@
+-- FULL RESTORED GUI (With All Text + Button)
+-- Title: HamstirOnButtom
+-- Made By: MonstirTheGoat
+-- DUPE button + Note included
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+if playerGui:FindFirstChild("MonstirOnTopGui") then
+    playerGui.MonstirOnTopGui:Destroy()
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "MonstirOnTopGui"
+gui.Parent = playerGui
+
+gui.ResetOnSpawn = false
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 480, 0, 200)
+main.Position = UDim2.new(0.5, -240, 0.3, 0)
+main.BackgroundColor3 = Color3.fromRGB(18,18,18)
+main.Parent = gui
+
+local corner = Instance.new("UICorner", main)
+corner.CornerRadius = UDim.new(0,12)
+
+local stroke = Instance.new("UIStroke", main)
+stroke.Color = Color3.fromRGB(40,40,40)
+
+-- TITLE
+local title = Instance.new("TextLabel", main)
+title.Text = "HamstirOnButtom"
+title.Size = UDim2.new(1, -20, 0, 40)
+title.Position = UDim2.new(0, 20, 0, 10)
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.BackgroundTransparency = 1
+title.Font = Enum.Font.GothamBold
+title.TextSize = 22
+title.TextColor3 = Color3.fromRGB(255,255,255)
+
+-- MADE BY
+local made = Instance.new("TextLabel", main)
+made.Text = "Made by MonstirTheGoat"
+made.Size = UDim2.new(1, -20, 0, 20)
+made.Position = UDim2.new(0, 20, 0, 50)
+made.TextXAlignment = Enum.TextXAlignment.Left
+made.BackgroundTransparency = 1
+made.Font = Enum.Font.Gotham
+made.TextSize = 14
+made.TextColor3 = Color3.fromRGB(180,180,180)
+
+-- DUPE BUTTON
+local btn = Instance.new("TextButton", main)
+btn.Text = "DUPE 50M+ BRAINROTS"
+btn.Size = UDim2.new(0, 360, 0, 40)
+btn.Position = UDim2.new(0, 60, 0, 90)
+btn.Font = Enum.Font.GothamBold
+btn.TextSize = 16
+btn.BackgroundColor3 = Color3.fromRGB(88,26,142)
+btn.TextColor3 = Color3.fromRGB(255,255,255)
+
+local btnCorner = Instance.new("UICorner", btn)
+btnCorner.CornerRadius = UDim.new(0,8)
+
+-- NOTE
+local note = Instance.new("TextLabel", main)
+note.Text = "NOTE: Only works with brainrots 20m/s+"
+note.Size = UDim2.new(1, -20, 0, 20)
+note.Position = UDim2.new(0, 20, 0, 140)
+note.BackgroundTransparency = 1
+note.Font = Enum.Font.Gotham
+note.TextSize = 13
+note.TextColor3 = Color3.fromRGB(150,150,150)
+note.TextXAlignment = Enum.TextXAlignment.Left
+
+-- CLOSE BUTTON
+local closeBtn = Instance.new("TextButton", main)
+closeBtn.Text = "-"
+closeBtn.Size = UDim2.new(0, 30, 0, 26)
+closeBtn.Position = UDim2.new(1, -40, 0, 10)
+closeBtn.BackgroundTransparency = 1
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextColor3 = Color3.fromRGB(200,200,200)
+closeBtn.TextSize = 22
+closeBtn.MouseButton1Click:Connect(function()
+    main.Visible = not main.Visible
+end)
+
+-- (Image removed as requested)
+imgCorner.CornerRadius = UDim.new(0,12)
+
+-- BUTTON CLICK ACTION
+btn.MouseButton1Click:Connect(function()
+    btn.Text = "Redirecting..."
+    wait(1)
+    btn.Text = "DUPE 50M+ BRAINROTS"
+end)
+
+-- MOBILE + PC DRAGGING
+local UIS = game:GetService("UserInputService")
+local dragging, dragStart, startPos
+
+local function update(input)
+    local delta = input.Position - dragStart
+    main.Position = UDim2.new(
+        startPos.X.Scale, startPos.X.Offset + delta.X,
+        startPos.Y.Scale, startPos.Y.Offset + delta.Y
+    )
+end
+
+main.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = main.Position
+    end
+end)
+
+main.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+        if dragging then
+            update(input)
+        end
+    end
+end)
+
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
+
+print("Restored GUI Loaded.")
